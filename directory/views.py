@@ -1,27 +1,10 @@
-
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 from django.http import HttpResponse
+from .models import Student
 
 
 def student_list(request):
-
-    students = [
-        {
-            "pk": 1,
-            "name": "Sohrab",
-            "email": "sohrab@gmail.com"
-        },
-        {
-            "pk": 2,
-            "name": "Rakib",
-            "email": "rahim@gmail.com"
-        },
-        {
-            "pk": 3,
-            "name": "Risat",
-            "email": "risaat@gmail.com"
-        },
-    ]
+    students = Student.objects.all().order_by("name")
 
     return render(
         request,
@@ -31,4 +14,10 @@ def student_list(request):
 
 
 def student_detail(request, pk):
-    return HttpResponse(f"Student ID: {pk}")
+    student = get_object_or_404(Student, pk=pk)
+
+    return render(
+        request,
+        "directory/student_detail.html",
+        {"student": student}
+    )

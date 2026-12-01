@@ -1,0 +1,25 @@
+{% extends "directory/base.html" %}
+
+{% block content %}
+
+    <h2>Student Profile</h2>
+
+    <h3>{{ student.name }}</h3>
+
+    <p>Email: {{ student.email }}</p>
+
+    <p>Student ID: {{ student.id }}</p>
+
+    <h3>Enrolled Courses</h3>
+
+    <ul>
+        {% for course in student.courses.all %}
+            <li>{{ course.title }}</li>
+        {% empty %}
+            <li>No courses enrolled.</li>
+        {% endfor %}
+    </ul>
+
+    <a href="/">Back to Student List</a>
+
+{% endblock %}

@@ -1,24 +1,22 @@
+{% extends "directory/base.html" %} {% block content %}
 
-{% extends "directory/base.html" %}
+<h2>Our Students</h2>
 
-{% block content %}
+<ul>
+  {% for student in students %}
 
-    <h2>Our Students</h2>
+  <li>
+    <a href="{% url 'directory:student_detail' student.pk %}">
+      {{ student.name }}
+    </a>
+    - {{ student.email }}
+  </li>
 
-    <ul>
-        {% for student in students %}
+  {% empty %}
 
-            <li>
-                {{ student.name }}
-                -
-                {{ student.email }}
-            </li>
+  <li>No students available.</li>
 
-        {% empty %}
-
-            <li>No students available.</li>
-
-        {% endfor %}
-    </ul>
+  {% endfor %}
+</ul>
 
 {% endblock %}
