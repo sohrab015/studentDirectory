@@ -2,7 +2,7 @@ from django.shortcuts import render, get_object_or_404
 from django.http import HttpResponse
 from .models import Student, Course
 from django.shortcuts import redirect
-from .forms import StudentForm
+from .forms import StudentForm, CourseForm
 from django.views.decorators.http import require_POST
 from django.contrib import messages
 
@@ -97,4 +97,21 @@ def student_delete(request, pk):
         request,
         "directory/student_confirm_delete.html",
         {"student": student}
+    )
+    
+def course_create(request):
+    if request.method == "POST":
+        form = CourseForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return redirect("directory:student_list")
+
+    else:
+        form = CourseForm()
+
+    return render(
+        request,
+        "directory/course_form.html",
+        {"form": form}
     )
