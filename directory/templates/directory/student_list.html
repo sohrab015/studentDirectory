@@ -1,22 +1,47 @@
-{% extends "directory/base.html" %} {% block content %}
+{% extends "directory/base.html" %}
+
+{% block content %}
 
 <h2>Our Students</h2>
 
+<a href="{% url 'directory:student_create' %}">
+    + Add New Student
+</a>
+
 <ul>
-  {% for student in students %}
+    {% for student in students %}
+        <li>
+            <a href="{% url 'directory:student_detail' student.pk %}">
+                {{ student.name }}
+            </a>
+            - {{ student.email }}
 
-  <li>
-    <a href="{% url 'directory:student_detail' student.pk %}">
-      {{ student.name }}
-    </a>
-    - {{ student.email }}
-  </li>
+            <p>
+                Courses:
+                {% for course in student.courses.all %}
+                    {{ course.title }}{% if not forloop.last %}, {% endif %}
+                {% empty %}
+                    No courses enrolled.
+                {% endfor %}
+            </p>
+        </li>
+    {% empty %}
+        <li>No students available.</li>
+    {% endfor %}
+</ul>
 
-  {% empty %}
+<hr>
 
-  <li>No students available.</li>
+<h2>Available Courses</h2>
 
-  {% endfor %}
+<ul>
+    {% for course in courses %}
+        <li>
+            {{ course.title }} - {{ course.credits }} Credits
+        </li>
+    {% empty %}
+        <li>No courses available.</li>
+    {% endfor %}
 </ul>
 
 {% endblock %}

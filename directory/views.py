@@ -1,15 +1,26 @@
 from django.shortcuts import render, get_object_or_404
 from django.http import HttpResponse
-from .models import Student
+from .models import Student, Course
+from django.shortcuts import redirect
+from .forms import StudentForm
+from django.views.decorators.http import require_POST
+from django.contrib import messages
 
 
 def student_list(request):
-    students = Student.objects.all().order_by("name")
+    students = Student.objects.prefetch_related(
+        "courses"
+    ).order_by("name")
+
+    courses = Course.objects.all().order_by("title")
 
     return render(
         request,
         "directory/student_list.html",
-        {"students": students}
+        {
+            "students": students,
+            "courses": courses,
+        }
     )
 
 
@@ -19,5 +30,57 @@ def student_detail(request, pk):
     return render(
         request,
         "directory/student_detail.html",
+        {"student": student}
+    )
+    
+def student_create(request):
+
+    if request.method == "POST":
+        form = StudentForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return redirect("directory:student_list")
+
+    else:
+        form = StudentForm()
+
+    return render(
+        request,
+        "directory/student_form.html",
+        {"form": form}
+    )
+    
+def student_update(request, pk):
+    student = get_object_or_404(Student, pk=pk)
+
+    if request.method == "POST":
+        form = StudentForm(request.POST, instance=student)
+
+        if form.is_valid():
+            form.save()
+            return redirect("directory:student_detail", pk=student.pk)
+
+    else:
+        form = StudentForm(instance=student)
+
+    return render(
+        request,
+        "directory/student_form.html",
+        {"form": form}
+    )
+    
+@require_POST
+def student_delete(request, pk):
+    student = get_object_or_404(Student, pk=pk)
+
+    if request.method == "POST":
+        student.delete()
+        messages.success(request, "Student deleted successfully.")
+        return redirect("directory:student_list")
+
+    return render(
+        request,
+        "directory/student_confirm_delete.html",
         {"student": student}
     )

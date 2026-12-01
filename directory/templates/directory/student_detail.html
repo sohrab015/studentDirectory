@@ -1,25 +1,31 @@
-{% extends "directory/base.html" %}
+{% extends "directory/base.html" %} {% block content %}
 
-{% block content %}
+<h2>Student Profile</h2>
 
-    <h2>Student Profile</h2>
+<h3>{{ student.name }}</h3>
 
-    <h3>{{ student.name }}</h3>
+<p>Email: {{ student.email }}</p>
 
-    <p>Email: {{ student.email }}</p>
+<p>Student ID: {{ student.id }}</p>
 
-    <p>Student ID: {{ student.id }}</p>
+<h3>Enrolled Courses</h3>
 
-    <h3>Enrolled Courses</h3>
+<ul>
+  {% for course in student.courses.all %}
+  <li>{{ course.title }}</li>
+  {% empty %}
+  <li>No courses enrolled.</li>
+  {% endfor %}
+</ul>
 
-    <ul>
-        {% for course in student.courses.all %}
-            <li>{{ course.title }}</li>
-        {% empty %}
-            <li>No courses enrolled.</li>
-        {% endfor %}
-    </ul>
+<a href="{% url 'directory:student_update' student.pk %}"> Edit Student </a>
 
-    <a href="/">Back to Student List</a>
+<br>
+
+<a href="{% url 'directory:student_delete' student.pk %}"> Delete Student </a>
+
+<br>
+
+<a href="/">Back to Student List</a>
 
 {% endblock %}
