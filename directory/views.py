@@ -115,3 +115,22 @@ def course_create(request):
         "directory/course_form.html",
         {"form": form}
     )
+    
+def course_update(request, pk):
+    course = get_object_or_404(Course, pk=pk)
+
+    if request.method == "POST":
+        form = CourseForm(request.POST, instance=course)
+
+        if form.is_valid():
+            form.save()
+            return redirect("directory:student_list")
+
+    else:
+        form = CourseForm(instance=course)
+
+    return render(
+        request,
+        "directory/course_form.html",
+        {"form": form}
+    )

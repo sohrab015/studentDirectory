@@ -1,9 +1,11 @@
+
 {% extends "directory/base.html" %}
 
 {% block content %}
 
 <h2>Our Students</h2>
 
+<!-- Search Students -->
 <form method="GET">
     <input
         type="text"
@@ -19,9 +21,17 @@
     </a>
 </form>
 
+<br>
+
+<!-- Add Student -->
 <a href="{% url 'directory:student_create' %}">
     + Add New Student
 </a>
+
+<hr>
+
+<!-- Student List -->
+<h2>Student Directory</h2>
 
 <ul>
     {% for student in students %}
@@ -29,10 +39,12 @@
             <a href="{% url 'directory:student_detail' student.pk %}">
                 {{ student.name }}
             </a>
+
             - {{ student.email }}
 
             <p>
-                Courses:
+                <strong>Courses:</strong>
+
                 {% for course in student.courses.all %}
                     {{ course.title }}{% if not forloop.last %}, {% endif %}
                 {% empty %}
@@ -40,11 +52,13 @@
                 {% endfor %}
             </p>
         </li>
+
     {% empty %}
         <li>No students available.</li>
     {% endfor %}
 </ul>
 
+<!-- Pagination -->
 <div class="pagination">
 
     {% if students.has_previous %}
@@ -68,19 +82,24 @@
 
 <hr>
 
+<!-- Course Management -->
+<h2>Available Courses</h2>
+
 <a href="{% url 'directory:course_create' %}">
     + Add New Course
 </a>
 
-<br>
-
-<h2>Available Courses</h2>
-
 <ul>
     {% for course in courses %}
         <li>
-            {{ course.title }} - {{ course.credits }} Credits
+            <strong>{{ course.title }}</strong>
+            - {{ course.credits }} Credits
+
+            <a href="{% url 'directory:course_update' course.pk %}">
+                Edit
+            </a>
         </li>
+
     {% empty %}
         <li>No courses available.</li>
     {% endfor %}
