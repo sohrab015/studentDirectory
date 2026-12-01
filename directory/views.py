@@ -7,10 +7,23 @@ from django.views.decorators.http import require_POST
 from django.contrib import messages
 
 
+from django.core.paginator import Paginator
+
 def student_list(request):
+    query = request.GET.get("q", "")
+
     students = Student.objects.prefetch_related(
         "courses"
     ).order_by("name")
+
+    if query:
+        students = students.filter(name__icontains=query)
+
+    paginator = Paginator(students, 5)
+
+    page_number = request.GET.get("page")
+
+    page_obj = paginator.get_page(page_number)
 
     courses = Course.objects.all().order_by("title")
 
@@ -18,8 +31,9 @@ def student_list(request):
         request,
         "directory/student_list.html",
         {
-            "students": students,
+            "students": page_obj,
             "courses": courses,
+            "query": query,
         }
     )
 
